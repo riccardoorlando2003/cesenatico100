@@ -167,7 +167,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <style>
 /* alimentazione */
 .fauto{margin:0 0 12px;font-size:14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px}
 .seg{appearance:none;border:0;background:transparent;border-radius:10px;padding:8px 4px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--muted);position:relative;min-width:0}
 .seg b{font:600 13.5px var(--body);color:var(--ink)}
 .seg span{font-size:11px}
@@ -175,7 +175,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .seg.on{background:var(--surface);box-shadow:0 1px 3px color-mix(in srgb,var(--ink) 18%,transparent)}
 .seg.on b{color:var(--accent)}
 .seg:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-.macro{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:14px}
+.macro{display:grid;grid-template-columns:1fr;gap:16px;align-items:center;margin-top:14px}
 .mk b{display:block;font-family:var(--display);font-size:40px;font-weight:700;line-height:.95}
 .mk span{font-size:12px;color:var(--muted)}
 .mk em{font-style:normal}
@@ -188,6 +188,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .meal.extra{border-color:var(--done);border-style:dashed}
 .mh{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-bottom:6px}
 .mh h4{margin:0;font-family:var(--display);font-size:20px;font-weight:600}
+.mh h4 small{display:block;font:500 12px var(--body);color:var(--muted);margin-top:1px}
 .mi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
 .mi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .kc{font-size:12.5px;color:var(--muted);font-weight:600}
@@ -213,7 +214,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rot>div{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;min-width:0}
 .rot b{font-family:var(--display);font-size:24px;line-height:1}
 .rot span{font-size:12.5px;color:var(--muted)}
-@media (max-width:360px){.segs{grid-template-columns:repeat(2,1fr)}.macro{grid-template-columns:1fr}}
+
 </style>
 <style>
 .bklab{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin:12px 0 4px}
@@ -310,15 +311,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
   <div class="page" id="pg-n" hidden>
   <section class="card fhead">
-    <div class="card-head"><h2>Alimentazione</h2><span class="eyebrow">allenamento serale</span></div>
+    <div class="card-head"><h2>Alimentazione</h2><span class="eyebrow">tardo pomeriggio</span></div>
     <p class="fauto" id="fauto"></p>
     <div class="segs" id="ftipi" role="group" aria-label="Tipo di giornata"></div>
     <div class="macro">
       <div class="mk"><b class="num" id="fkcal">~2.500</b><span>kcal · <em id="fsub"></em></span></div>
-      <div class="mbar" aria-label="Ripartizione nel giorno intenso: proteine 25%, carboidrati 58%, grassi 17%">
-        <div class="bars"><i style="flex:25;background:var(--c)"></i><i style="flex:58;background:var(--b)"></i><i style="flex:17;background:var(--n)"></i></div>
-        <div class="lg num"><span><i style="background:var(--c)"></i>P 159 g</span><span><i style="background:var(--b)"></i>C 367 g</span><span><i style="background:var(--n)"></i>G 46 g</span></div>
-      </div>
     </div>
   </section>
 
@@ -328,7 +325,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="card-head"><h3 id="ognih" style="font-size:20px">Ogni giorno</h3></div>
     <div class="rules">
       <div><span class="mi" id="ic-veg"></span><b class="num">2+</b><span>verdura<br><small>1 cruda, 1 cotta</small></span></div>
-      <div><span class="mi" id="ic-fruit"></span><b class="num">3+</b><span>frutta<br><small>la 3ª in più, +75 kcal</small></span></div>
+      <div><span class="mi" id="ic-fruit"></span><b class="num">3+</b><span>frutta<br><small>di colori diversi</small></span></div>
       <div><span class="mi" id="ic-water"></span><b class="num">3 L</b><span>acqua<br><small>+0,5 L prima di allenarti</small></span></div>
       <div><span class="mi" id="ic-prot"></span><b class="num">4×</b><span>proteine<br><small>soprattutto ai pasti</small></span></div>
     </div>
@@ -343,7 +340,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     <p class="mini" style="margin-top:8px">Altri giorni: pollo, tacchino, uova, formaggio fresco. Dopo le sedute più dure: carne o pesce bianco, albume.</p>
   </section>
-  <p class="note">Stime con valori medi (pasta a crudo, prima opzione), ±100 kcal. Sintesi del piano di gennaio 2026 del Dott. Mattia Orlando: non lo sostituisce.</p>
+  <p class="note">Stime con valori medi (pasta a crudo, prima opzione), ±100 kcal. Giornata rivista a novembre 2026 sul piano di gennaio 2026 del Dott. Mattia Orlando: non lo sostituisce.</p>
   </div>
 
   <p class="note" id="savenote">Caricamento…</p>
@@ -525,22 +522,21 @@ const ICON = (()=>{ const s=p=>`<svg viewBox="0 0 24 24">${p}</svg>`; return {
   W: s('<circle cx="13" cy="4" r="2"/><path d="M9 21l2-6 3 3v3M9 11l3-3 3 3 3 1M12 8l-1 7M7 21l1-4"/>'),
   X: s('<path d="M5 12.5l4.5 4.5L19 7.5"/>')
 }; })();
-/* ---------- alimentazione (dal PDF "Giornata tipo – allenamento serale") ---------- */
-const CARBO_ALT = "o pasta 90 g + 1 fetta di pane · patate 400 g · gnocchi 300 g";
+/* ---------- alimentazione: giornata tipo rivista (allenamento nel tardo pomeriggio) ---------- */
 const PASTI = [
-  {id:"col", nome:"Colazione", ic:"sun", kcal:450, it:[["Yogurt greco","150–170 g"],["Avena","40 g","o pane 50 g · cereali 40 g"],["Wasa o biscottate","3 fette"],["Marmellata","30 g"]]},
-  {id:"sp1", nome:"Spuntino mattina", ic:"apple", kcal:190, it:[["Gallette","30 g","o pane 50 g · cereali 40 g · barretta 30 g"],["Frutta","1"]]},
-  {id:"pra", nome:"Pranzo", ic:"plate", kcal:790, it:[["Pasta o riso","120 g",CARBO_ALT],["Pollo o tacchino","200 g","o pesce 250 g · legumi cotti 200–250 g"],["Verdura cruda","a volontà"],["Olio","10 g"]]},
-  {id:"pre", nome:"Pre-allenamento", ic:"bolt", kcal:270, it:[["Pane bianco","50 g","o gallette 30 g · crackers"],["Affettato magro","40 g","o formaggio protein 30 g"],["Banana","1"]], alt:"Oppure: yogurt greco o budino proteico + cereali 40 g, o barretta ai cereali 30 g"},
-  {id:"cen", nome:"Cena", ic:"moon", kcal:810, it:[["Pasta o riso","120 g",CARBO_ALT],["2 uova + albume","120 ml","o formaggio fresco 200 g · carne rossa magra 200 g · pesce 250 g"],["Verdura cotta","a volontà"],["Olio","10 g"]]}
+  {id:"col", nome:"Colazione", ic:"sun", kcal:300, ora:"leggera, se hai poca fame", it:[["Yogurt greco","150–170 g"],["Avena","30–40 g"]]},
+  {id:"sp1", nome:"Spuntino mattina", ic:"apple", kcal:190, it:[["Gallette","30 g","o pane 50 g"],["Frutta","1"]]},
+  {id:"pra", nome:"Pranzo", ic:"plate", kcal:790, it:[["Pasta o riso","120 g"],["Pollo o tacchino","200 g","o pesce 250 g · legumi 200–250 g"],["Verdura cruda","a volontà"],["Olio","10 g"]]},
+  {id:"mer", nome:"Merenda", ic:"apple", kcal:300, ora:"15:00–15:30", it:[["Biscotti Magretti al cacao","7–8","circa 24 kcal l'uno"],["Yogurt greco","150 g"]], alt:"Oppure: pane 50 g + affettato magro 40 g + 3 fette wasa con marmellata 30 g"},
+  {id:"pre", nome:"Pre-allenamento", ic:"bolt", kcal:120, ora:"30–45' prima", it:[["Banana","1","o barretta ai cereali 30 g"]]},
+  {id:"cen", nome:"Cena post-allenamento", ic:"moon", kcal:800, it:[["Pasta o riso","100 g"],["2 uova + albume","120 ml","o pesce 250 g · carne rossa magra 200 g · formaggio fresco 200 g"],["Verdura cotta","a volontà"],["Olio","10 g"]]}
 ];
 const REC = {id:"rec", nome:"Recupero subito dopo", ic:"bolt", kcal:250, nuovo:true, it:[["Latte + Nesquik","300 ml + 30 g","o whey 20 g + pane o gallette con miele · budino proteico + barretta"]]};
 /* modifiche: [pasto, indice voce, nuova quantità, nuova alternativa?] o voce rimossa */
 const TIPI = {
-  intenso:{nome:"Intenso", kcal:"2.500", sub:"carboidrati alti", mods:[], rename:{cen:"Cena rinforzata"}},
-  medio:{nome:"Medio", kcal:"2.300", sub:"olio 15 g", mods:[["col",2,null],["col",3,null],["pra",3,"15 g"],["cen",0,"80 g","o pane integrale 120 g · patate 250 g"],["cen",3,"15 g"]]},
-  riposo:{nome:"Riposo", kcal:"2.000", sub:"carboidrati bassi", mods:[["pra",0,"80 g",""],["cen",0,"80 g","o pane integrale 120 g"]], rename:{pre:"Spuntino pomeriggio"}},
-  doppio:{nome:"Doppio", kcal:"2.750", sub:"+ recupero", mods:[], rename:{cen:"Cena rinforzata"}, extra:true}
+  allenamento:{nome:"Allenamento", kcal:"2.500", sub:"allenamento nel tardo pomeriggio", mods:[]},
+  riposo:{nome:"Riposo", kcal:"2.150–2.500", sub:"carboidrati della cena ridotti o tolti", mods:[["cen",0,"meno o niente"]], rename:{cen:"Cena"}},
+  doppio:{nome:"Doppio", kcal:"2.750", sub:"+ recupero subito dopo", mods:[], extra:true}
 };
 const MICON = (()=>{ const s=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`; return {
   sun:s('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
@@ -558,8 +554,7 @@ function tipoGiorno(s){
   const rows = byDate[s]||[];
   if(!rows.length) return "riposo";
   if(rows.some(r=>r[2]==="S"||r[2]==="G"||/brick/i.test(r[3]))) return "doppio";
-  if(rows.some(r=>r[2]!=="W" && minuti(r[3])>=105 || /×|ritmo gara|test|gara 10/i.test(r[3]))) return "intenso";
-  return "medio";
+  return "allenamento";
 }
 let tipoSel = null;
 function pastiPer(t){
@@ -579,7 +574,7 @@ function renderFood(){
   document.getElementById("fkcal").textContent = "~"+T.kcal;
   document.getElementById("fsub").textContent = T.sub;
   document.getElementById("fpasti").innerHTML = pastiPer(t).map(p=>`<article class="meal${p.changed?" changed":""}${p.nuovo?" extra":""}">
-    <header class="mh"><span class="mi">${MICON[p.ic]}</span><h4>${p.nome}</h4>${p.nuovo?`<span class="badge">in più</span>`:p.changed?`<span class="badge">cambia</span>`:`<span class="kc num">${p.kcal} kcal</span>`}</header>
+    <header class="mh"><span class="mi">${MICON[p.ic]}</span><h4>${p.nome}${p.ora?`<small>${esc(p.ora)}</small>`:""}</h4>${p.nuovo?`<span class="badge">in più</span>`:p.changed?`<span class="badge">cambia</span>`:`<span class="kc num">${p.kcal} kcal</span>`}</header>
     <div class="items">${p.it.map(v=>`<div class="it${v.del?" del":""}${v.mod?" mod":""}"><div class="fd"><span>${esc(v.c)}</span>${v.a&&!v.del?`<small>${esc(v.a)}</small>`:""}</div><div class="qt num">${v.del?"no":esc(v.q)}</div></div>`).join("")}</div>
     ${p.alt?`<p class="malt">${esc(p.alt)}</p>`:""}
   </article>`).join("");
