@@ -270,6 +270,35 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tp-w.k-N,.tp-c i.k-N{--k:var(--n)}.tp-w.k-B,.tp-c i.k-B{--k:var(--b)}.tp-w.k-C,.tp-c i.k-C{--k:var(--c)}.tp-w.k-F,.tp-c i.k-F{--k:var(--f)}
 .ver{font-size:11px;color:var(--muted);text-align:center}
 </style>
+<style>
+.tabs{grid-template-columns:repeat(5,1fr)!important;padding-left:max(6px,env(safe-area-inset-left,0px))!important;padding-right:max(6px,env(safe-area-inset-right,0px))!important}
+.tabs a{font-size:10.5px!important;padding:6px 2px!important;white-space:nowrap}
+.tabs a[aria-current="page"] svg{padding:2px 8px!important;width:40px!important}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.vgrid>div{border:1px solid var(--line);border-radius:12px;padding:10px}
+.vgrid b{font-family:var(--display);font-size:28px;line-height:1;display:block}
+.vgrid span{font-size:12px;color:var(--muted)}
+.vchart{width:100%;height:auto;display:block;margin-top:6px}
+.vchart text{font:10px var(--body);fill:var(--muted)}
+.vchart .pl{fill:color-mix(in srgb,var(--c) 22%,transparent)}
+.vchart .ac{fill:var(--c)}
+.vchart .cur{stroke:var(--today-line);stroke-width:1.5;fill:none}
+.vleg{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-top:6px}
+.vleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.vtab{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.vtab th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right;padding:4px 3px;font-weight:600}
+.vtab th:first-child,.vtab td:first-child{text-align:left}
+.vtab td{padding:6px 3px;border-top:1px solid var(--line);text-align:right}
+.vtab tr.cur td{background:var(--today)}
+.vtab td small{color:var(--muted);font-size:10.5px}
+.vtab td:first-child small{display:block}
+.vtab td{white-space:nowrap}.vtab td:first-child{white-space:normal}
+.tests{display:flex;flex-direction:column;gap:8px}
+.tests>div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;border:1px solid var(--line);border-radius:12px;padding:10px}
+.tests b{font-size:14px}.tests span{font-size:12px;color:var(--muted)}
+.tests .r{text-align:right;font-family:var(--display);font-size:20px;line-height:1.1}
+.tests .ok{color:var(--done)}
+</style>
 <div class="wrap">
   <header class="hero" aria-label="Riepilogo">
     <svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q50 55 100 70 T200 70 T300 70 T400 70"/><path d="M0 88 Q50 73 100 88 T200 88 T300 88 T400 88"/><path d="M0 106 Q50 91 100 106 T200 106 T300 106 T400 106"/></svg>
@@ -284,6 +313,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <nav class="tabs" aria-label="Pagine">
     <a href="#allenamenti" id="tab-a"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg>Allenamenti</a>
     <a href="#calendario" id="tab-k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3M14 17h3"/></svg>Calendario</a>
+    <a href="#volume" id="tab-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20v-6M10 20V9M14 20v-8M18 20V5"/></svg>Volume</a>
     <a href="#alimentazione" id="tab-n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.5 1-4 4-4 8h4"/></svg>Alimentazione</a>
     <a href="#dati" id="tab-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V11M10 19V5M16 19v-6M22 19H2"/></svg>I miei dati</a>
   </nav>
@@ -334,14 +364,39 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p class="ver" id="tpagg"></p>
   </section>
   </div>
+
+  <div class="page" id="pg-v" hidden>
+  <section class="card" aria-labelledby="vh">
+    <div class="card-head"><h2 id="vh">Volume</h2><span class="eyebrow" id="vsub"></span></div>
+    <div class="vgrid" id="vtiles"></div>
+  </section>
+  <section class="card" aria-labelledby="vch">
+    <div class="card-head"><h3 id="vch" style="font-size:20px">Km di corsa a settimana</h3><span class="eyebrow">previsti e fatti</span></div>
+    <div id="vchart"></div>
+    <div class="vleg"><span><i style="background:color-mix(in srgb,var(--c) 22%,transparent)"></i>Previsti</span><span><i style="background:var(--c)"></i>Fatti</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--today-line)"></i>Questa settimana</span></div>
+  </section>
+  <section class="card" aria-labelledby="vgh">
+    <div class="card-head"><h3 id="vgh" style="font-size:20px">Verso la mezza</h3><span class="eyebrow" id="vgsub"></span></div>
+    <div class="vgrid" id="vgoal"></div>
+  </section>
+  <section class="card" aria-labelledby="vth">
+    <div class="card-head"><h3 id="vth" style="font-size:20px">Settimana per settimana</h3></div>
+    <table class="vtab"><thead><tr><th>Sett.</th><th>Km</th><th>Ore</th><th>Sedute</th><th>Lungo km</th></tr></thead><tbody id="vrows"></tbody></table>
+  </section>
+  </div>
   <div class="page" id="pg-d" hidden>
   <section class="card">
     <div class="card-head"><h2>I miei dati</h2><span class="eyebrow" id="dlast"></span></div>
-    <p class="lead">Quando cambi un valore, zone, watt e passi delle sedute si ricalcolano da soli.</p>
+    <p class="lead">Profilo, zone e test. Quando cambi FTP o FC max, watt e zone si ricalcolano da soli; i ritmi di corsa li aggiorno io dopo ogni test.</p>
     <div class="tiles" id="tiles"></div>
     <div class="actions" style="margin-top:12px"><button class="btn solid" id="openform" type="button">Aggiorna i dati</button></div>
   </section>
 
+
+  <section class="card" aria-labelledby="testh">
+    <div class="card-head"><h3 id="testh" style="font-size:20px">Test e record</h3><span class="eyebrow">obiettivo 1h30</span></div>
+    <div class="tests" id="tests"></div>
+  </section>
   <section class="card" id="formcard" hidden aria-labelledby="formh">
     <div class="card-head"><h3 id="formh" style="font-size:20px">Nuova misura</h3></div>
     <form class="form" id="form" novalidate>
@@ -543,7 +598,7 @@ function renderDati(){
     ["FTP",P.ftp,"W",w.ftp],["W/kg",wkg,"",w.ftp&&w.peso?(w.ftp>w.peso?w.ftp:w.peso):null],["Peso",String(P.peso).replace(".",","),"kg",w.peso],
     ["FC max",P.fcmax,"bpm",w.fcmax],["Passo 5 km",mmss(P.p5k),"/km",w.p5k],["CSS nuoto",P.css?mmss(P.css):"—",P.css?"/100 m":"",w.css]
   ];
-  document.getElementById("tiles").innerHTML = tiles.map(([l,v,u,d])=>`<div class="tile"><div class="l">${l}</div><div class="v num">${v}<small>${u}</small></div><div class="d">${d?"agg. "+fmtData(d):l==="CSS nuoto"?"test alla sett. 11":"valore del piano"}${l==="Peso"?` · obiettivo ${OBIETTIVO_PESO} kg`:""}</div></div>`).join("");
+  document.getElementById("tiles").innerHTML = tiles.map(([l,v,u,d])=>`<div class="tile"><div class="l">${l}</div><div class="v num">${v}<small>${u}</small></div><div class="d">${d?"agg. "+fmtData(d):l==="CSS nuoto"?"nuoto dopo la mezza":"valore del piano"}${l==="Peso"?` · obiettivo ${OBIETTIVO_PESO} kg`:""}</div></div>`).join("");
   const last = misure.map(m=>m.data).sort().pop();
   document.getElementById("dlast").textContent = last ? "ultimo agg. "+fmtData(last) : "";
   const tbl = (title, rows, unit) => `<div><h4>${title}</h4><table class="ztab"><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}${unit&&/\d$/.test(r[1])?" "+unit:""}</td></tr>`).join("")}</tbody></table></div>`;
@@ -589,11 +644,11 @@ function delMisura(id){
   if(mcol) mcol.doc(id).delete().catch(()=>{});
 }
 function route(){
-  const pg = location.hash==="#dati" ? "d" : location.hash==="#alimentazione" ? "n" : location.hash==="#calendario" ? "k" : "a";
+  const pg = location.hash==="#dati" ? "d" : location.hash==="#alimentazione" ? "n" : location.hash==="#calendario" ? "k" : location.hash==="#volume" ? "v" : "a";
   document.querySelector(".hero").hidden = pg!=="a";
-  ["a","k","n","d"].forEach(x=>{ document.getElementById("pg-"+x).hidden = x!==pg; const t=document.getElementById("tab-"+x); if(x===pg) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); });
+  ["a","k","v","n","d"].forEach(x=>{ document.getElementById("pg-"+x).hidden = x!==pg; const t=document.getElementById("tab-"+x); if(x===pg) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); });
 }
-function renderAll(){ render(); renderDati(); renderFood(); if(typeof renderTP==="function"){ for(const k in MW) delete MW[k]; renderTP(); } }
+function renderAll(){ render(); renderDati(); renderFood(); if(typeof renderTP==="function"){ for(const k in MW) delete MW[k]; renderTP(); renderVol(); renderTests(); } }
 
 const ICON = (()=>{ const s=p=>`<svg viewBox="0 0 24 24">${p}</svg>`; return {
   N: s('<circle cx="16.5" cy="6.5" r="2"/><path d="M3 12l5-3 4 3 4-2M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 21c2 0 2-1.5 4-1.5S8 21 10 21s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/>'),
@@ -869,7 +924,90 @@ document.getElementById("tpnext").onclick=()=>{ if(tpWeek<WEEKS.length){ tpWeek+
 document.getElementById("tpmprev").onclick=()=>{ let [y,m]=tpMonth; m--; if(m<0){m=11;y--;} tpMonth=[y,m]; renderTPMonth(); };
 document.getElementById("tpmnext").onclick=()=>{ let [y,m]=tpMonth; m++; if(m>11){m=0;y++;} tpMonth=[y,m]; renderTPMonth(); };
 document.getElementById("tpmonth").addEventListener("click",e=>{ const c=e.target.closest("[data-w]"); if(!c) return; const w=+c.dataset.w; if(w>=1&&w<=WEEKS.length){ const keep=tpMonth; tpWeek=w; renderTP(); tpMonth=keep; renderTPMonth(); document.getElementById("tpwh").scrollIntoView({behavior:"smooth",block:"start"}); } });
-fetch("actuals.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&Array.isArray(j.att)){ ACT=j.att.filter(a=>a.d>=iso(START)); ACT_AGG=j.agg||ACT_AGG; for(const k in MW) delete MW[k]; renderTP(); } }).catch(()=>{});
+fetch("actuals.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&Array.isArray(j.att)){ ACT=j.att.filter(a=>a.d>=iso(START)); ACT_AGG=j.agg||ACT_AGG; for(const k in MW) delete MW[k]; renderTP(); renderVol(); } }).catch(()=>{});
+
+// ===== Volume: km e ore previsti e fatti =====
+function kmPlan(k,t){
+  if(k!=="C"&&k!=="G") return 0;
+  let x;
+  if(/^Lungo/.test(t)&&(x=t.match(/(\d+) km/))) return +x[1];
+  if(/^Test 5/.test(t)) return 10.5;
+  if(/^Test 10/.test(t)) return 14.5;
+  if(/^Mezza/.test(t)) return 21.1;
+  if(/^Progressivo/.test(t)) return 10;
+  if((x=t.match(/^(\d+(?:[.,]\d+)?) km/))) return parseFloat(x[1].replace(",","."));
+  const w=[...t.matchAll(/(\d+)' facile/g)].reduce((a,m)=>a+ +m[1],0);
+  if((x=t.match(/(\d+)×(\d+) (m|km)/))){ const n=+x[1], d=x[3]==="m"?x[2]/1000:+x[2]; const r=t.match(/rec (\d+)'(\d+)?/); const rec=r?(+r[1]+(+r[2]||0)/60):0; return n*d+(n-1)*rec/6.5+w/5.5; }
+  if((x=t.match(/(\d+)×(\d+)' a/))){ return +x[1]*+x[2]/4.3 + w/5.5; }
+  if((x=t.match(/(\d+)' a/))) return +x[1]/4.4 + w/5.5;
+  if((x=t.match(/(\d+) km a/))) return +x[1] + w/5.5;
+  if((x=t.match(/(\d+)h(\d{2})?/))) return (+x[1]*60+(+x[2]||0))/5.5;
+  if((x=t.match(/(\d+)'/))) return +x[1]/5.5;
+  return 0;
+}
+function weekVol(w){
+  const a0=iso(addDays(START,(w-1)*7)), a1=iso(addDays(START,(w-1)*7+6));
+  const plan=S.filter(r=>r[1]>=a0&&r[1]<=a1), mw=matchWeek(w);
+  let pKm=0,aKm=0,pMin=0,aMin=0,nP=0,nD=0,longP=0,longA=0;
+  plan.forEach(r=>{
+    const opt=/^Facoltativa/.test(r[3]); const km=kmPlan(r[2],r[3]), dm=durPlan(r[2],r[3]);
+    if(!opt){ pKm+=km; pMin+=dm; nP++; }
+    if(r[2]==="C"&&/^Lungo/.test(r[3])) longP=Math.max(longP,km);
+    const a=mw.m[r[0]], ok=!!a||!!done[r[0]];
+    if(ok){ nD+=opt?0:1; if(!a){ aKm+=km; aMin+=dm; if(/^Lungo/.test(r[3])) longA=Math.max(longA,km); } }
+  });
+  ACT.filter(a=>a.d>=a0&&a.d<=a1).forEach(a=>{ aMin+=a.s/60; if(a.k==="C"&&a.km){ aKm+=a.km; longA=Math.max(longA,a.km); } });
+  return {pKm,aKm,pMin,aMin,nP,nD,longP,longA,a0};
+}
+function renderVol(){
+  if(!document.getElementById("vtiles")) return;
+  for(const k in MW) delete MW[k];
+  const NW=WEEKS.length, V=[]; for(let w=1;w<=NW;w++) V.push(weekVol(w));
+  const cw=Math.min(NW,Math.max(1,weekOf(todayIso))), cur=V[cw-1];
+  const past=V.slice(0,cw), totKm=past.reduce((a,v)=>a+v.aKm,0), totMin=past.reduce((a,v)=>a+v.aMin,0);
+  const dueP=past.reduce((a,v,i)=>a+(i<cw-1?v.nP:S.filter(r=>r[1]>=v.a0&&r[1]<=todayIso&&!/^Facoltativa/.test(r[3])).length),0), dueD=past.reduce((a,v)=>a+v.nD,0);
+  document.getElementById("vsub").textContent=`settimana ${cw} di ${NW}`;
+  const f1=x=>String(Math.round(x));
+  document.getElementById("vtiles").innerHTML=
+    `<div><b class="num">${f1(cur.aKm)} <small style="font-size:16px">/ ${f1(cur.pKm)} km</small></b><span>questa settimana</span></div>`+
+    `<div><b class="num">${hm(cur.aMin)} <small style="font-size:16px">/ ${hm(cur.pMin)}</small></b><span>ore questa settimana</span></div>`+
+    `<div><b class="num">${cur.nD} <small style="font-size:16px">/ ${cur.nP}</small></b><span>sedute fatte questa settimana</span></div>`+
+    `<div><b class="num">${dueP?Math.round(dueD/dueP*100):0}%</b><span>sedute fatte dall'inizio (${dueD} di ${dueP})</span></div>`+
+    `<div><b class="num">${f1(totKm)} km</b><span>corsi dal 7 dicembre</span></div>`+
+    `<div><b class="num">${hm(totMin)}</b><span>di allenamento dal 7 dicembre</span></div>`;
+  // grafico
+  const H=150, bw=100/NW, mx=Math.max(...V.map(v=>Math.max(v.pKm,v.aKm)),10);
+  let g=`<svg class="vchart" viewBox="0 0 330 ${H+18}" role="img" aria-label="Km di corsa previsti e fatti per settimana">`;
+  [20,40,60].forEach(y=>{ if(y<mx){ const yy=H-y/mx*(H-8); g+=`<line x1="18" x2="330" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="0" y="${yy+3}">${y}</text>`; } });
+  V.forEach((v,i)=>{ const x=20+i*(310/NW), w=310/NW-3, hp=v.pKm/mx*(H-8), ha=v.aKm/mx*(H-8);
+    g+=`<rect class="pl" x="${x}" y="${H-hp}" width="${w}" height="${hp}" rx="2"><title>Sett. ${i+1}: ${Math.round(v.pKm)} km previsti, ${Math.round(v.aKm)} fatti</title></rect>`;
+    if(ha>0) g+=`<rect class="ac" x="${x+w*.18}" y="${H-ha}" width="${w*.64}" height="${ha}" rx="2"/>`;
+    if(i+1===cw) g+=`<rect class="cur" x="${x-1}" y="2" width="${w+2}" height="${H-1}" rx="3"/>`;
+    if((i+1)%2===1||i+1===NW) g+=`<text x="${x+w/2}" y="${H+13}" text-anchor="middle">${i+1}</text>`; });
+  document.getElementById("vchart").innerHTML=g+"</svg>";
+  // verso la mezza
+  const HM="2027-04-04", gw=weekOf(HM), dd=dayDiff(today,parse(HM));
+  const longest=Math.max(0,...past.map(v=>v.longA)), peak=Math.max(...V.slice(0,gw).map(v=>v.pKm));
+  const nextTest=S.find(r=>r[1]>=todayIso&&/^Test|^Prova gara|^Mezza/.test(r[3]));
+  document.getElementById("vgsub").textContent=dd>0?`mancano ${dd} giorni`:"fatta";
+  document.getElementById("vgoal").innerHTML=
+    `<div><b class="num">4:16</b><span>ritmo gara per 1h30</span></div>`+
+    `<div><b class="num">${longest?String(longest.toFixed(1)).replace(".",","):"—"} km</b><span>lungo più lungo finora (in gara 21,1)</span></div>`+
+    `<div><b class="num">${Math.round(peak)} km</b><span>settimana più carica, a marzo</span></div>`+
+    `<div><b class="num" style="font-size:20px">${nextTest?fmt(parse(nextTest[1])):"—"}</b><span>${nextTest?esc(nextTest[3].split(/[:·(]/)[0].trim()):""}</span></div>`;
+  // tabella
+  document.getElementById("vrows").innerHTML=V.map((v,i)=>{ const w=i+1, ws=addDays(START,i*7), fut=w>cw, m=WEEKS[i];
+    return `<tr class="${w===cw?"cur":""}"><td>${w}<small>${fmt(ws)}${m[1]?" · "+m[1]:""}</small></td><td>${fut?"—":Math.round(v.aKm)}<small> / ${Math.round(v.pKm)}</small></td><td>${fut?"—":hm(v.aMin)}<small> / ${hm(v.pMin)}</small></td><td>${fut?"—":v.nD}<small> / ${v.nP}</small></td><td>${fut?"—":(v.longA?Math.round(v.longA):"—")}<small>${v.longP?" / "+Math.round(v.longP):""}</small></td></tr>`; }).join("");
+}
+function renderTests(){
+  const el=document.getElementById("tests"); if(!el) return;
+  const T=[["10 km (allenamento)","9 dic 2026","46:15","4:37/km · punto di partenza",true],
+    ["Test 5 km","lun 25 gen","—","per l'1h30: sotto 20:00 (4:00/km)"],
+    ["Test 10 km","sab 27 feb","—","per l'1h30: sotto 41:30 (4:09/km)"],
+    ["Prova gara 14 km","sab 20 mar","—","a 4:14–4:18/km tenuto fino in fondo"],
+    ["Mezza maratona","dom 4 apr","—","obiettivo 1h30:00 · 4:16/km"]];
+  el.innerHTML=T.map(t=>`<div><b>${t[0]}</b><span class="r${t[4]?" ok":""}">${t[2]}</span><span>${t[1]} · ${t[3]}</span><span></span></div>`).join("")+`<p class="note" style="margin:2px 0 0">Dopo ogni test scrivimi il tempo: aggiorno qui il risultato e ritocco i ritmi.</p>`;
+}
 route();
 renderAll();
 
