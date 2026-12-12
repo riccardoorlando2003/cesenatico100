@@ -273,8 +273,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sess .act{display:block;font-size:12px;font-weight:600;color:var(--done);margin-top:2px}
 </style>
 <style>
-.tabs{grid-template-columns:repeat(5,1fr)!important;padding-left:max(6px,env(safe-area-inset-left,0px))!important;padding-right:max(6px,env(safe-area-inset-right,0px))!important}
-.tabs a{font-size:10.5px!important;padding:6px 2px!important;white-space:nowrap}
+.tabs{grid-template-columns:repeat(4,1fr)!important;padding-left:max(6px,env(safe-area-inset-left,0px))!important;padding-right:max(6px,env(safe-area-inset-right,0px))!important}
+.tabs a{font-size:11.5px!important;padding:6px 2px!important;white-space:nowrap}
 .tabs a[aria-current="page"] svg{padding:2px 8px!important;width:40px!important}
 .vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .vgrid>div{border:1px solid var(--line);border-radius:12px;padding:10px}
@@ -300,24 +300,36 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tests b{font-size:14px}.tests span{font-size:12px;color:var(--muted)}
 .tests .r{text-align:right;font-family:var(--display);font-size:20px;line-height:1.1}
 .tests .ok{color:var(--done)}
+</style><style>
+.navrow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;text-decoration:none;color:var(--ink);padding:14px 16px}
+.navic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.navic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.navtx{display:flex;flex-direction:column}.navtx b{font-size:15.5px}.navtx small{font-size:12.5px;color:var(--muted)}
+.navar{font-size:26px;color:var(--muted);line-height:1}
+.back{align-self:flex-start;text-decoration:none;color:var(--accent);font-weight:600;font-size:14.5px;padding:4px 2px}
+details.more>summary{list-style:none;display:flex;justify-content:space-between;align-items:baseline;cursor:pointer}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"›";font-size:22px;color:var(--muted);transform:rotate(90deg);margin-left:8px}
+details.more[open]>summary::after{transform:rotate(-90deg)}
+details.more[open]>summary{margin-bottom:8px}
+.hero-top{white-space:normal!important}
 </style>
 <div class="wrap">
   <header class="hero" aria-label="Riepilogo">
     <svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q50 55 100 70 T200 70 T300 70 T400 70"/><path d="M0 88 Q50 73 100 88 T200 88 T300 88 T400 88"/><path d="M0 106 Q50 91 100 106 T200 106 T300 106 T400 106"/></svg>
-    <div class="hero-top"><span>Challenge Cesenatico 100</span><span class="num">Mezza 4 apr · Tri 16 mag</span></div>
+    <div class="hero-top"><span>Mezza maratona · 4 aprile</span><span class="num">obiettivo 1h30</span></div>
     <div class="hero-main">
       <div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="prg" id="ring" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><div class="ring-c"><b class="num" id="pct">0%</b><span>del piano</span></div></div>
-      <div class="hero-txt"><div class="count num" id="count">—<small>giorni alla gara</small></div><div class="phase" id="phase">Programma di 23 settimane</div></div>
+      <div class="hero-txt"><div class="count num" id="count">—<small>giorni alla mezza</small></div><div class="phase" id="phase">Programma di 23 settimane</div></div>
     </div>
     <div class="hero-stats num" id="stats"></div>
   </header>
 
   <nav class="tabs" aria-label="Pagine">
-    <a href="#allenamenti" id="tab-a"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg>Allenamenti</a>
+    <a href="#allenamenti" id="tab-a"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg>Oggi</a>
     <a href="#calendario" id="tab-k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3M14 17h3"/></svg>Calendario</a>
     <a href="#volume" id="tab-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20v-6M10 20V9M14 20v-8M18 20V5"/></svg>Volume</a>
-    <a href="#alimentazione" id="tab-n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.5 1-4 4-4 8h4"/></svg>Alimentazione</a>
-    <a href="#dati" id="tab-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V11M10 19V5M16 19v-6M22 19H2"/></svg>I miei dati</a>
+    <a href="#dati" id="tab-d"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profilo</a>
   </nav>
 
   <div class="page" id="pg-a">
@@ -329,7 +341,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <section class="card" aria-labelledby="striph">
     <div class="card-head"><h3 id="striph" style="font-size:20px">Le 23 settimane</h3><span class="eyebrow">tocca per aprirla</span></div>
     <div class="strip" id="strip"></div>
-    <div class="legend"><span><i style="--k:var(--n)"></i>Nuoto</span><span><i style="--k:var(--b)"></i>Bici</span><span><i style="--k:var(--c)"></i>Corsa</span><span><i style="--k:var(--f)"></i>Forza</span><span><i style="--k:var(--done)"></i>Fatto</span></div>
+    <div class="legend"><span><i style="--k:var(--c)"></i>Corsa</span><span><i style="--k:var(--b)"></i>Bici extra</span><span><i style="--k:var(--done)"></i>Fatto</span></div>
   </section>
 
   <section class="card" aria-labelledby="wkh">
@@ -388,13 +400,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
   <div class="page" id="pg-d" hidden>
   <section class="card">
-    <div class="card-head"><h2>I miei dati</h2><span class="eyebrow" id="dlast"></span></div>
+    <div class="card-head"><h2>Profilo</h2><span class="eyebrow" id="dlast"></span></div>
     <p class="lead">Profilo, zone e test. Quando cambi FTP o FC max, watt e zone si ricalcolano da soli; i ritmi di corsa li aggiorno io dopo ogni test.</p>
     <div class="tiles" id="tiles"></div>
     <div class="actions" style="margin-top:12px"><button class="btn solid" id="openform" type="button">Aggiorna i dati</button></div>
   </section>
 
 
+
+  <a class="card navrow" href="#alimentazione"><span class="navic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.5 1-4 4-4 8h4"/></svg></span><span class="navtx"><b>Alimentazione</b><small>Pasti del giorno in base all'allenamento</small></span><span class="navar" aria-hidden="true">›</span></a>
   <section class="card" aria-labelledby="testh">
     <div class="card-head"><h3 id="testh" style="font-size:20px">Test e record</h3><span class="eyebrow">obiettivo 1h30</span></div>
     <div class="tests" id="tests"></div>
@@ -424,21 +438,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="hist" id="hist"></div>
   </section>
 
-  <section class="card" aria-labelledby="bkh">
-    <div class="card-head"><h3 id="bkh" style="font-size:20px">Backup</h3></div>
+  <details class="card more" aria-labelledby="bkh">
+    <summary><h3 id="bkh" style="font-size:20px">Backup</h3><span class="eyebrow">sposta spunte e dati</span></summary>
     <p class="lead">Per spostare spunte e dati su un'altra versione dell'app: copia il codice qui, poi incollalo nell'altra e tocca Importa.</p>
     <div class="actions" style="justify-content:flex-start"><button class="btn solid" type="button" id="bkcopy">Copia codice di backup</button></div>
     <label class="bklab" for="bkin">Incolla un codice di backup</label>
     <textarea id="bkin" rows="3" placeholder="Incolla qui il codice"></textarea>
     <div class="actions"><button class="btn" type="button" id="bkimp">Importa</button></div>
     <p class="mini" id="bkmsg" role="status"></p>
-  </section>
+  </details>
 
-  <section class="card zones" aria-label="Link">
-    <div>Scheda forza: <a href="https://claude.ai/artifact/2PydHjLFzqoBWGUEjEcyVJ" target="_blank" rel="noopener">Lower A / B</a> · Piano completo: <a href="https://claude.ai/artifact/DU6aXx2YM3cvtii5Jfm4VR" target="_blank" rel="noopener">Cesenatico 100</a></div>
-  </section>
   </div>
   <div class="page" id="pg-n" hidden>
+  <a class="back" href="#dati">‹ Profilo</a>
   <section class="card fhead">
     <div class="card-head"><h2>Alimentazione</h2><span class="eyebrow">tardo pomeriggio</span></div>
     <p class="fauto" id="fauto"></p>
@@ -648,7 +660,7 @@ function delMisura(id){
 function route(){
   const pg = location.hash==="#dati" ? "d" : location.hash==="#alimentazione" ? "n" : location.hash==="#calendario" ? "k" : location.hash==="#volume" ? "v" : "a";
   document.querySelector(".hero").hidden = pg!=="a";
-  ["a","k","v","n","d"].forEach(x=>{ document.getElementById("pg-"+x).hidden = x!==pg; const t=document.getElementById("tab-"+x); if(x===pg) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); });
+  ["a","k","v","n","d"].forEach(x=>{ document.getElementById("pg-"+x).hidden = x!==pg; const t=document.getElementById("tab-"+x); if(!t) return; if(x===pg||(pg==="n"&&x==="d")) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); });
 }
 function renderAll(){ render(); renderDati(); renderFood(); if(typeof renderTP==="function"){ for(const k in MW) delete MW[k]; renderTP(); renderVol(); renderTests(); } }
 
@@ -762,8 +774,8 @@ function render(){
   today = new Date(); todayIso = iso(today);
   curWeek = Math.min(WEEKS.length,Math.max(1,weekOf(todayIso)));
   // pettorale
-  const left = dayDiff(today,RACE);
-  document.getElementById("count").innerHTML = (left>0?left:left===0?"OGGI":"✓")+`<small>${left>1?"giorni alla gara":left===1?"giorno alla gara":left===0?"si corre":"gara finita"}</small>`;
+  const HMD = new Date(2027,3,4), toHM = dayDiff(today,HMD), left = toHM>=0 ? toHM : dayDiff(today,RACE), lab = toHM>=0 ? "alla mezza" : "a Cesenatico";
+  document.getElementById("count").innerHTML = (left>0?left:left===0?"OGGI":"✓")+`<small>${left>1?"giorni "+lab:left===1?"giorno "+lab:left===0?"si corre":"gara finita"}</small>`;
   const nd = S.filter(r=>done[r[0]]).length;
   const due = S.filter(r=>r[1]<=todayIso).length;
   const dueDone = S.filter(r=>r[1]<=todayIso&&done[r[0]]).length;
