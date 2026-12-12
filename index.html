@@ -788,7 +788,9 @@ function render(){
   document.getElementById("wksub").textContent = `${fmt(ws)} – ${fmt(we)} · ${String(meta[0]).replace(".",",")} ore · ${wph[2]}`;
   let h="";
   for(let i=0;i<7;i++){ const d=addDays(ws,i), s=iso(d), rows=byDate[s]||[];
-    h += `<div class="day${s===todayIso?" is-today":""}"><div class="dl">${DOW[i]}<b class="num">${d.getDate()}</b></div><div>${rows.length?rows.map(r=>sessHTML(r,false)).join(""):`<div class="rest">${restText(s)}</div>`}</div></div>`; }
+    let ex=[]; try{ ex = matchWeek(weekOf(s)).extra.filter(a=>a.d===s); }catch(e){}
+    const exH = ex.map(a=>`<div class="sess k-${a.k} done"><div class="tag" aria-hidden="true">${ICON[a.k]||ICON.X}</div><div class="what"><b>${esc(a.n)}</b><span>${SPORT[a.k]||""} · extra fuori piano</span><span class="act">✓ Strava: ${actTxt(a)}</span>${a.c?`<span class="cm">💬 ${esc(a.c)}</span>`:""}</div></div>`).join("");
+    h += `<div class="day${s===todayIso?" is-today":""}"><div class="dl">${DOW[i]}<b class="num">${d.getDate()}</b></div><div>${rows.length||ex.length?rows.map(r=>sessHTML(r,false)).join("")+exH:`<div class="rest">${restText(s)}</div>`}</div></div>`; }
   document.getElementById("week").innerHTML = h;
   const st = weekStats(selWeek);
   document.getElementById("wkfoot").textContent = `${st.d} di ${st.n} sedute fatte`;
