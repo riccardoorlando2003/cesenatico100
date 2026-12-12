@@ -269,6 +269,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .k-W{--k:#3C9D7A}.k-G{--k:var(--accent)}.k-S{--k:var(--s)}.k-X{--k:var(--muted)}
 .tp-w.k-N,.tp-c i.k-N{--k:var(--n)}.tp-w.k-B,.tp-c i.k-B{--k:var(--b)}.tp-w.k-C,.tp-c i.k-C{--k:var(--c)}.tp-w.k-F,.tp-c i.k-F{--k:var(--f)}
 .ver{font-size:11px;color:var(--muted);text-align:center}
+.tp-w .cm,.sess .cm{margin-top:4px;font-size:12px;line-height:1.35;color:var(--ink);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:6px;padding:4px 6px}
+.sess .act{display:block;font-size:12px;font-weight:600;color:var(--done);margin-top:2px}
 </style>
 <style>
 .tabs{grid-template-columns:repeat(5,1fr)!important;padding-left:max(6px,env(safe-area-inset-left,0px))!important;padding-right:max(6px,env(safe-area-inset-right,0px))!important}
@@ -741,11 +743,12 @@ function bkImport(){
 }
 function sessHTML(r, big){
   const [id,date,k,txt] = r; let tg;
-  const isDone = !!done[id];
+  let ac=null; try{ ac = (typeof matchWeek==="function") ? matchWeek(weekOf(date)).m[id] : null; }catch(e){}
+  const isDone = !!done[id] || !!ac;
   const missed = !isDone && date < todayIso;
   return `<div class="sess k-${k}${isDone?" done":""}${missed?" missed":""}${big?" big":""}">
     <div class="tag" aria-hidden="true">${ICON[k]||ICON.X}</div>
-    <label class="what" for="c-${big?"t":"w"}-${id}"><b>${esc(adapt(txt))}</b><span>${SPORT[k]}${isDone?" · fatto":missed?" · non spuntato":""}</span>${(tg=target(k,txt))?`<span class="tgt">${esc(tg)}</span>`:""}</label>
+    <label class="what" for="c-${big?"t":"w"}-${id}"><b>${esc(adapt(txt))}</b><span>${SPORT[k]}${isDone?" · fatto":missed?" · non spuntato":""}</span>${(tg=target(k,txt))?`<span class="tgt">${esc(tg)}</span>`:""}${ac?`<span class="act">✓ Strava: ${actTxt(ac)}</span>`:""}${ac&&ac.c?`<span class="cm">💬 ${esc(ac.c)}</span>`:""}</label>
     <input type="checkbox" class="chk" id="c-${big?"t":"w"}-${id}" data-id="${id}" ${isDone?"checked":""} aria-label="Segna come fatto: ${esc(SPORT[k]+" "+adapt(txt))}">
   </div>`;
 }
@@ -829,7 +832,7 @@ document.getElementById("bkcopy").onclick = bkCopy;
 document.getElementById("bkimp").onclick = bkImport;
 
 // ===== Calendario stile TrainingPeaks: pianificato contro fatto (attività Garmin) =====
-let ACT = [{"d":"2026-11-16","k":"C","s":1802,"n":"Corsa","km":4.25,"hr":129},{"d":"2026-11-17","k":"B","s":2401,"n":"Bici indoor","km":17.16,"hr":127,"w":154},{"d":"2026-11-18","k":"C","s":1366,"n":"Corsa","km":4.02,"hr":150},{"d":"2026-11-19","k":"F","s":3529,"n":"Pesi","hr":91},{"d":"2026-11-20","k":"F","s":2070,"n":"Pesi","hr":91},{"d":"2026-11-20","k":"B","s":1951,"n":"Bici indoor","hr":102},{"d":"2026-11-21","k":"C","s":1263,"n":"Corsa","km":3.5,"hr":143},{"d":"2026-11-23","k":"C","s":2403,"n":"Corsa","km":7.07,"hr":150},{"d":"2026-11-24","k":"B","s":3605,"n":"Bici indoor","km":29.0,"hr":120},{"d":"2026-11-25","k":"C","s":2755,"n":"Corsa","km":8.12,"hr":152},{"d":"2026-11-27","k":"C","s":2465,"n":"Corsa","km":8.01,"hr":158},{"d":"2026-11-29","k":"B","s":1890,"n":"Bici indoor","km":11.89,"hr":122,"w":146},{"d":"2026-11-30","k":"B","s":2401,"n":"Bici indoor","km":15.64,"w":147},{"d":"2026-12-01","k":"B","s":1802,"n":"Bici indoor","km":10.52,"hr":129,"w":150},{"d":"2026-12-03","k":"C","s":1820,"n":"Corsa","km":6.01,"hr":164},{"d":"2026-12-04","k":"C","s":2684,"n":"Corsa","km":9.05,"hr":152},{"d":"2026-12-05","k":"C","s":2290,"n":"Corsa","km":7.02},{"d":"2026-12-07","k":"W","s":14185,"n":"Escursione","km":13.51,"hr":103},{"d":"2026-12-09","k":"C","s":2775,"n":"Corsa","km":10.02,"hr":160},{"d":"2026-12-10","k":"C","s":3425,"n":"Corsa","km":10.04,"hr":140}].filter(a=>a.d>="2026-12-07");
+let ACT = [{"d":"2026-12-07","k":"W","s":14185,"n":"Escursione","km":13.51,"hr":103,"c":"Uscita lunga in montagna, ottima base aerobica: FC media bassa e quasi 4 ore di movimento.","src":"strava"},{"d":"2026-12-09","k":"C","s":2775,"n":"Corsa","km":10.02,"hr":160,"c":"Il tuo riferimento: 10 km a 4:37 con FC 160, sopra soglia ma regolare. Da qui misuriamo i progressi verso 4:16.","src":"strava"},{"d":"2026-12-10","k":"C","s":3425,"n":"Corsa","km":10.04,"hr":140,"c":"Corsa facile fatta bene: 5:41/km con FC 140, proprio in Z2. È così che vanno corsi i mercoledì e i lunghi.","src":"strava"}].filter(a=>a.d>="2026-12-07");
 const FAM = {C:"C",B:"B",N:"N",F:"F",W:"W",S:"B",G:"C",X:"C"};
 function durPlan(k,t){
   let m=0, x;
@@ -880,9 +883,9 @@ function renderTP(){
       const kmM=r[3].match(/(\d+(?:,\d)?) ?km/); if(r[2]==="C"&&kmM) pRunKm+=parseFloat(kmM[1].replace(",",".")); else if(r[2]==="C") pRunKm+=dm/5.4;
       const txt=adapt(r[3]).replace(/^Facoltativa · /,"");
       const al = a ? "✓ "+(a.d!==r[1]?`fatta ${DOW[(parse(a.d).getDay()+6)%7].toLowerCase()} ${parse(a.d).getDate()} · `:"")+actTxt(a) : st==="ok" ? "✓ spuntata" : st==="ko" ? "✕ non fatta" : st==="skip" ? "– saltata (facoltativa)" : "";
-      return `<div class="tp-w k-${r[2]} ${st}${opt?" opt":""}"><div class="t">${SPORT[r[2]]}<span>${dm?hm(dm):""}</span></div><div class="d">${esc(txt)}</div>${al?`<div class="a">${al}</div>`:""}</div>`;
+      return `<div class="tp-w k-${r[2]} ${st}${opt?" opt":""}"><div class="t">${SPORT[r[2]]}<span>${dm?hm(dm):""}</span></div><div class="d">${esc(txt)}</div>${al?`<div class="a">${al}</div>`:""}${a&&a.c?`<div class="cm">💬 ${esc(a.c)}</div>`:""}</div>`;
     }).join("");
-    extra.forEach(a=>{ cards+=`<div class="tp-w k-${a.k} ok ex"><div class="t">${esc(a.n)}<span>fuori piano</span></div><div class="a">✓ ${actTxt(a)}</div></div>`; });
+    extra.forEach(a=>{ cards+=`<div class="tp-w k-${a.k} ok ex"><div class="t">${esc(a.n)}<span>fuori piano</span></div><div class="a">✓ ${actTxt(a)}</div>${a.c?`<div class="cm">💬 ${esc(a.c)}</div>`:""}</div>`; });
     ACT.filter(a=>a.d===s).forEach(a=>{ aMin+=a.s/60; if(a.k==="C"&&a.km) aRunKm+=a.km; });
     h+=`<div class="tp-day${s===todayIso?" td":""}"><div class="dl">${DOW[i]}<b class="num">${d.getDate()}</b></div><div class="tp-cards">${cards||`<div class="tp-rest">${restText(s)}</div>`}</div></div>`;
   }
@@ -894,7 +897,7 @@ function renderTP(){
     `<div><b class="num">${pct===null?"—":pct+"%"}</b><span>${nDue?`${nOk} di ${nDue} sedute fatte`:"settimana da iniziare"}</span><div class="tp-bar"><i style="width:${pct||0}%"></i></div></div>`;
   document.getElementById("tpprev").disabled=tpWeek<=1;
   document.getElementById("tpnext").disabled=tpWeek>=WEEKS.length;
-  document.getElementById("tpagg").textContent=`Attività Garmin aggiornate al ${fmt(parse(ACT_AGG))}. Pianificato in colore, fatto in verde, saltato in rosso.`;
+  document.getElementById("tpagg").textContent=`Attività Strava aggiornate al ${fmt(parse(ACT_AGG))}. Pianificato in colore, fatto in verde, saltato in rosso.`;
   renderTPMonth();
 }
 function renderTPMonth(){
@@ -918,7 +921,7 @@ function renderTPMonth(){
   }
   document.getElementById("tpmonth").innerHTML=h;
 }
-let ACT_AGG = "2026-12-11";
+let ACT_AGG = "2026-12-12";
 document.getElementById("tpprev").onclick=()=>{ if(tpWeek>1){ tpWeek--; tpMonth=null; renderTP(); } };
 document.getElementById("tpnext").onclick=()=>{ if(tpWeek<WEEKS.length){ tpWeek++; tpMonth=null; renderTP(); } };
 document.getElementById("tpmprev").onclick=()=>{ let [y,m]=tpMonth; m--; if(m<0){m=11;y--;} tpMonth=[y,m]; renderTPMonth(); };
