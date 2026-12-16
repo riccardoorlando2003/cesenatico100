@@ -1,5 +1,5 @@
 {
- "agg": "2026-12-14",
+ "agg": "2026-12-16",
  "att": [
   {
    "d": "2026-12-07",
@@ -54,6 +54,17 @@
    "hr": 156,
    "n": "Corsa serale",
    "c": "6×800 tra 3:54 e 4:10, quasi tutte nel 4:00–4:05: bene. La 4ª troppo veloce, l'ultima cala a 4:10. Riscaldamento 8' invece di 15': allungalo, e nei 2' di recupero trotta invece di fermarti.",
+   "src": "strava"
+  },
+  {
+   "id": "21368324181",
+   "d": "2026-12-16",
+   "k": "C",
+   "s": 3002,
+   "km": 8.52,
+   "hr": 145,
+   "n": "Corsa pomeridiana",
+   "c": "50' a 5:52/km con FC 145: corsa facile rispettata, tutta in Z2. Gli allunghi dai dati non si vedono: se li hai saltati, la prossima volta mettine 6 da 20'' brillanti alla fine. Ritmo ok, appena più lento del 5:15–5:45.",
    "src": "strava"
   }
  ]
