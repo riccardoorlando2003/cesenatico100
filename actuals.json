@@ -1,5 +1,5 @@
 {
- "agg": "2026-12-16",
+ "agg": "2026-12-17",
  "att": [
   {
    "d": "2026-12-07",
@@ -65,6 +65,17 @@
    "hr": 145,
    "n": "Corsa pomeridiana",
    "c": "50' a 5:52/km con FC 145: corsa facile rispettata, tutta in Z2. Gli allunghi dai dati non si vedono: se li hai saltati, la prossima volta mettine 6 da 20'' brillanti alla fine. Ritmo ok, appena più lento del 5:15–5:45.",
+   "src": "strava"
+  },
+  {
+   "id": "21375027082",
+   "d": "2026-12-17",
+   "k": "C",
+   "s": 2824,
+   "km": 9.11,
+   "hr": 159,
+   "n": "Corsa mattutina",
+   "c": "Soglia non riuscita: 1,8 km a 4:26 (8') poi calo a 4:56–5:05, FC 166–169 e fatica 8/10. Non è volontà: oggi la tua soglia è circa 4:45, il 4:25–4:30 è troppo presto. Ricalibro le prossime.",
    "src": "strava"
   }
  ]
