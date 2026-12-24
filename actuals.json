@@ -1,5 +1,5 @@
 {
- "agg": "2026-12-19",
+ "agg": "2026-12-24",
  "att": [
   {
    "d": "2026-12-07",
@@ -87,6 +87,17 @@
    "hr": 152,
    "n": "Corsa pomeridiana",
    "c": "15 km a 5:31 con FC 152: lungo facile centrato e regolare. In Z2 fino al 12° km, poi 157–160 quando sei sceso a 5:06–5:18: quel finale non serviva. Rispetto al 12/12 meno deriva di FC, bene.",
+   "src": "strava"
+  },
+  {
+   "id": "21457555252",
+   "d": "2026-12-24",
+   "k": "C",
+   "s": 1844,
+   "km": 5.53,
+   "hr": 147,
+   "n": "Corsa serale",
+   "c": "Previsti 45' facili, fatti 31' (5,5 km): passo giusto 5:33, ma FC già 153–155 dal 3° km, al limite alto della Z2. Rallenta verso 5:45 e arriva ai 45'. Prima corsa dal 19: 10×400 di lunedì e corsa di mercoledì saltate.",
    "src": "strava"
   }
  ]
